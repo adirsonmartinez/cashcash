@@ -13,7 +13,8 @@ export function QuickActions({ actions, onActionPress }: QuickActionsProps) {
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ gap: 12 }}
+      className="-mx-4"
+      contentContainerStyle={{ gap: 12, paddingHorizontal: 16 }}
     >
       {actions.map((action) => (
         <Pressable

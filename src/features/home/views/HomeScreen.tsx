@@ -34,17 +34,25 @@ export function HomeScreen() {
         </View>
 
         {/* Hoja clara con el contenido principal (solapa el header para las esquinas) */}
-        <View className="-mt-6 flex-1 gap-7 rounded-t-[32px] bg-neutral-100 px-4 pb-10 pt-7">
+        <View
+          className="-mt-6 flex-1 rounded-t-[32px] bg-neutral-100 px-4 pt-7"
+          style={{ paddingBottom: insets.bottom + 64 }}
+        >
           <SalesSummary amount={vm.todaySales} />
 
-          <QuickActions actions={vm.quickActions} />
+          <View className="mt-7">
+            <QuickActions actions={vm.quickActions} />
+          </View>
 
-          <ReferralCard
-            programName={vm.referral.programName}
-            reward={vm.referral.reward}
-          />
+          {/* Espacio reducido respecto al carrusel */}
+          <View className="mt-4">
+            <ReferralCard
+              programName={vm.referral.programName}
+              reward={vm.referral.reward}
+            />
+          </View>
 
-          <View>
+          <View className="mt-7">
             {/* Title 3 — 20pt */}
             <Typography className="mb-3 text-[20px] font-bold text-neutral-900">
               Tu negocio
