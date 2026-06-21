@@ -1,4 +1,5 @@
-import { Text, View } from "react-native";
+import { Typography } from "heroui-native";
+import { View } from "react-native";
 
 import { formatCurrency } from "@/shared/utils/currency";
 
@@ -9,10 +10,14 @@ interface SalesSummaryProps {
 export function SalesSummary({ amount }: SalesSummaryProps) {
   return (
     <View>
-      <Text className="text-5xl font-bold text-neutral-900">
+      {/* Cifra protagonista — 40pt bold (por encima de Large Title) */}
+      <Typography className="text-[40px] font-bold leading-tight text-neutral-900">
         {formatCurrency(amount)}
-      </Text>
-      <Text className="mt-1 text-base text-neutral-500">Ventas de hoy</Text>
+      </Typography>
+      {/* Subheadline — 15pt, secundario */}
+      <Typography color="muted" className="mt-1 text-[15px]">
+        Ventas de hoy
+      </Typography>
     </View>
   );
 }

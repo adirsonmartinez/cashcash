@@ -8,15 +8,19 @@ import {
   SafeAreaProvider,
   initialWindowMetrics,
 } from "react-native-safe-area-context";
+import { ScopedTheme } from "uniwind";
 
 export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-        <HeroUINativeProvider>
-          <StatusBar style="light" />
-          <Stack screenOptions={{ headerShown: false }} />
-        </HeroUINativeProvider>
+        {/* App con tema claro fijo (diseño claro con header oscuro) */}
+        <ScopedTheme theme="light">
+          <HeroUINativeProvider>
+            <StatusBar style="light" />
+            <Stack screenOptions={{ headerShown: false }} />
+          </HeroUINativeProvider>
+        </ScopedTheme>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

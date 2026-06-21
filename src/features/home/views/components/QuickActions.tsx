@@ -1,4 +1,5 @@
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Surface, Typography } from "heroui-native";
+import { Pressable, ScrollView, View } from "react-native";
 
 import type { QuickAction } from "@/features/home/models/home";
 
@@ -18,17 +19,22 @@ export function QuickActions({ actions, onActionPress }: QuickActionsProps) {
         <Pressable
           key={action.id}
           onPress={() => onActionPress?.(action)}
-          className="h-[108px] w-[118px] justify-between rounded-2xl bg-white px-3 py-4"
+          className="active:opacity-90"
         >
-          <View className="h-9 w-9 items-center justify-center rounded-full border-2 border-neutral-900">
-            <Text className="text-base font-bold text-neutral-900">$</Text>
-          </View>
-          <Text
-            numberOfLines={1}
-            className="text-[15px] font-semibold text-neutral-900"
-          >
-            {action.label}
-          </Text>
+          <Surface className="h-[108px] w-[118px] justify-between rounded-2xl px-3 py-4">
+            <View className="h-9 w-9 items-center justify-center rounded-full border-2 border-neutral-900">
+              <Typography className="text-base font-bold text-neutral-900">
+                $
+              </Typography>
+            </View>
+            {/* Subheadline — 15pt */}
+            <Typography
+              truncate
+              className="text-[15px] font-semibold text-neutral-900"
+            >
+              {action.label}
+            </Typography>
+          </Surface>
         </Pressable>
       ))}
     </ScrollView>
