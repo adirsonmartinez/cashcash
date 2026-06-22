@@ -1,8 +1,10 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Surface, Typography } from "heroui-native";
+import { Surface } from "heroui-native";
 import { Pressable, View } from "react-native";
 
 import type { Product } from "@/features/store/models/store";
+import { Text } from "@/shared/components/Text";
+import { colors } from "@/shared/constants/colors";
 import { formatCurrency } from "@/shared/utils/currency";
 
 interface ProductCardProps {
@@ -16,27 +18,24 @@ export function ProductCard({ product, onPress }: ProductCardProps) {
       <Surface className="flex-row items-center gap-3 rounded-2xl p-3">
         {/* Miniatura del producto */}
         <View className="h-14 w-14 items-center justify-center rounded-xl bg-neutral-200">
-          <Ionicons name="cube-outline" size={24} color="#737373" />
+          <Ionicons name="cube-outline" size={24} color={colors.muted} />
         </View>
 
         <View className="flex-1">
           {/* Headline — 17pt */}
-          <Typography
-            truncate
-            className="text-[17px] font-semibold text-neutral-900"
-          >
+          <Text truncate className="text-[17px] font-semibold text-neutral-900">
             {product.name}
-          </Typography>
+          </Text>
           {/* Footnote — 13pt, secundario */}
-          <Typography color="muted" className="mt-0.5 text-[13px]">
+          <Text color="muted" className="mt-0.5 text-[13px]">
             {product.stock} en stock
-          </Typography>
+          </Text>
         </View>
 
         {/* Headline — 17pt */}
-        <Typography className="text-[17px] font-semibold text-neutral-900">
+        <Text className="text-[17px] font-semibold text-neutral-900">
           {formatCurrency(product.price)}
-        </Typography>
+        </Text>
       </Surface>
     </Pressable>
   );

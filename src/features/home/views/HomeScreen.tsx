@@ -1,8 +1,8 @@
-import { Typography } from "heroui-native";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useHomeViewModel } from "@/features/home/viewmodels/useHomeViewModel";
+import { Text } from "@/shared/components/Text";
 import { useFocusedStatusBar } from "@/shared/hooks/useFocusedStatusBar";
 import { BusinessGoalCard } from "./components/BusinessGoalCard";
 import { HomeHeader } from "./components/HomeHeader";
@@ -25,16 +25,16 @@ export function HomeScreen() {
         contentInsetAdjustmentBehavior="never"
         showsVerticalScrollIndicator={false}
       >
-        {/* Cabecera: única franja con fondo oscuro */}
+        {/* Cabecera: franja con el color primario (acento) */}
         <View
-          className="bg-black px-4 pb-12"
+          className="bg-accent px-4 pb-12"
           style={{ paddingTop: insets.top + 12 }}
         >
           <HomeHeader userName={vm.userName} />
           {/* Title 2 — 22pt */}
-          <Typography className="mt-8 text-[22px] leading-snug text-white">
+          <Text className="mt-8 text-[22px] leading-snug text-white">
             {vm.greeting}
-          </Typography>
+          </Text>
         </View>
 
         {/* Hoja clara con el contenido principal (solapa el header para las esquinas) */}
@@ -58,9 +58,9 @@ export function HomeScreen() {
 
           <View className="mt-7">
             {/* Title 3 — 20pt */}
-            <Typography className="mb-3 text-[20px] font-bold text-neutral-900">
+            <Text className="mb-3 text-[20px] font-medium text-neutral-900">
               Tu negocio
-            </Typography>
+            </Text>
             <BusinessGoalCard goal={vm.goal} percent={vm.goalPercent} />
           </View>
         </View>

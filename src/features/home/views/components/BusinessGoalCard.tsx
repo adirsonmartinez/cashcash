@@ -1,8 +1,9 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Surface, Typography } from "heroui-native";
+import { Surface } from "heroui-native";
 import { Pressable, View } from "react-native";
 
 import type { BusinessGoal } from "@/features/home/models/home";
+import { Text } from "@/shared/components/Text";
 import { formatCurrency } from "@/shared/utils/currency";
 
 interface BusinessGoalCardProps {
@@ -17,16 +18,16 @@ export function BusinessGoalCard({ goal, percent, onPress }: BusinessGoalCardPro
       <Surface className="rounded-2xl p-4">
         <View className="flex-row items-center justify-between">
           {/* Title 2 — 22pt */}
-          <Typography className="text-[22px] font-bold text-neutral-900">
+          <Text className="text-[22px] font-medium text-neutral-900">
             {goal.businessName}
-          </Typography>
+          </Text>
           <Ionicons name="chevron-forward" size={22} color="#9ca3af" />
         </View>
 
         {/* Subheadline — 15pt, secundario */}
-        <Typography color="muted" className="mt-2 text-[15px] leading-snug">
+        <Text color="muted" className="mt-2 text-[15px] leading-snug">
           {goal.message}
-        </Typography>
+        </Text>
 
         {/* Barra de progreso */}
         <View className="mt-4 h-6 justify-center">
@@ -37,18 +38,18 @@ export function BusinessGoalCard({ goal, percent, onPress }: BusinessGoalCardPro
             />
           </View>
           {/* Caption — 12pt */}
-          <Typography className="absolute self-center text-xs font-semibold text-neutral-600">
+          <Text className="absolute self-center text-xs font-semibold text-neutral-600">
             {percent}%
-          </Typography>
+          </Text>
         </View>
 
         <View className="mt-3 flex-row items-center justify-between">
-          <Typography color="muted" className="text-[15px]">
+          <Text color="muted" className="text-[15px]">
             {formatCurrency(goal.current)}
-          </Typography>
-          <Typography color="muted" className="text-[15px]">
+          </Text>
+          <Text color="muted" className="text-[15px]">
             de {formatCurrency(goal.target)}
-          </Typography>
+          </Text>
         </View>
       </Surface>
     </Pressable>

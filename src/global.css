@@ -4,3 +4,90 @@
 
 /* global.css lives in src/, so node_modules is one level up */
 @source '../node_modules/heroui-native/lib';
+
+/* =====================================================================
+ * Custom HeroUI theme (rose accent)
+ * Adapted to HeroUI Native + Uniwind: variables live under
+ * @layer theme > :root > @variant light/dark (not the web .light/.dark).
+ * ===================================================================== */
+
+@theme {
+  --radius: 0.75rem;
+  --field-radius: 0.75rem;
+
+  /* Fuente de marca — Fredoka (cargada en el layout raíz vía expo-font) */
+  --font-fredoka: "Fredoka";
+  --font-sans: var(--font-fredoka);
+}
+
+@layer theme {
+  :root {
+    @variant light {
+      --accent: oklch(58.38% 0.2057 2.82);
+      --accent-foreground: oklch(99.11% 0 0);
+      --background: oklch(97.02% 0 2.82);
+      --border: oklch(90% 0 2.82);
+      --danger: oklch(65.32% 0.2328 355.62);
+      --danger-foreground: oklch(99.11% 0 0);
+      --default: oklch(94% 0 2.82);
+      --default-foreground: oklch(21.03% 0.0059 2.82);
+      --field-background: oklch(100% 0 2.82);
+      --field-border: transparent;
+      --field-foreground: oklch(21.03% 0 2.82);
+      --field-placeholder: oklch(55.17% 0 2.82);
+      --focus: oklch(58.38% 0.2057 2.82);
+      --foreground: oklch(21.03% 0 2.82);
+      --muted: oklch(55.17% 0 2.82);
+      --overlay: oklch(100% 0 2.82);
+      --overlay-foreground: oklch(21.03% 0 2.82);
+      --scrollbar: oklch(87.1% 0 2.82);
+      --segment: oklch(100% 0 2.82);
+      --segment-foreground: oklch(21.03% 0 2.82);
+      --separator: oklch(92% 0 2.82);
+      --success: oklch(73.29% 0.1935 120.69);
+      --success-foreground: oklch(21.03% 0.0059 120.69);
+      --surface: oklch(100% 0 2.82);
+      --surface-foreground: oklch(21.03% 0 2.82);
+      --surface-secondary: oklch(95.24% 0 2.82);
+      --surface-secondary-foreground: oklch(21.03% 0 2.82);
+      --surface-tertiary: oklch(93.73% 0 2.82);
+      --surface-tertiary-foreground: oklch(21.03% 0 2.82);
+      --warning: oklch(78.19% 0.1585 42.21);
+      --warning-foreground: oklch(21.03% 0.0059 42.21);
+    }
+
+    @variant dark {
+      --accent: oklch(58.38% 0.2057 2.82);
+      --accent-foreground: oklch(99.11% 0 0);
+      --background: oklch(12% 0 2.82);
+      --border: oklch(28% 0 2.82);
+      --danger: oklch(59.4% 0.1967 354.51);
+      --danger-foreground: oklch(99.11% 0 0);
+      --default: oklch(27.4% 0 2.82);
+      --default-foreground: oklch(99.11% 0 0);
+      --field-background: oklch(21.03% 0 2.82);
+      --field-border: transparent;
+      --field-foreground: oklch(99.11% 0 2.82);
+      --field-placeholder: oklch(70.5% 0 2.82);
+      --focus: oklch(58.38% 0.2057 2.82);
+      --foreground: oklch(99.11% 0 2.82);
+      --muted: oklch(70.5% 0 2.82);
+      --overlay: oklch(21.03% 0 2.82);
+      --overlay-foreground: oklch(99.11% 0 2.82);
+      --scrollbar: oklch(70.5% 0 2.82);
+      --segment: oklch(39.64% 0 2.82);
+      --segment-foreground: oklch(99.11% 0 2.82);
+      --separator: oklch(25% 0 2.82);
+      --success: oklch(73.29% 0.1935 120.69);
+      --success-foreground: oklch(21.03% 0.0059 120.69);
+      --surface: oklch(21.03% 0 2.82);
+      --surface-foreground: oklch(99.11% 0 2.82);
+      --surface-secondary: oklch(25.7% 0 2.82);
+      --surface-secondary-foreground: oklch(99.11% 0 2.82);
+      --surface-tertiary: oklch(27.21% 0 2.82);
+      --surface-tertiary-foreground: oklch(99.11% 0 2.82);
+      --warning: oklch(82.03% 0.1388 46.22);
+      --warning-foreground: oklch(21.03% 0.0059 46.22);
+    }
+  }
+}

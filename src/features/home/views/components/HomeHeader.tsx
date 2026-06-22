@@ -1,6 +1,8 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Avatar, Typography } from "heroui-native";
+import { Avatar } from "heroui-native";
 import { Pressable, View } from "react-native";
+
+import { Text } from "@/shared/components/Text";
 
 interface HomeHeaderProps {
   userName: string;
@@ -20,13 +22,13 @@ export function HomeHeader({
       <View className="flex-row items-center gap-3">
         <Avatar size="md" color="default" alt={userName}>
           <Avatar.Fallback>
-            <Typography className="text-base font-semibold">{initial}</Typography>
+            <Text className="text-base font-semibold text-neutral-900">
+              {initial}
+            </Text>
           </Avatar.Fallback>
         </Avatar>
         {/* Headline — 17pt semibold */}
-        <Typography className="text-[17px] font-semibold text-white">
-          {userName}
-        </Typography>
+        <Text className="text-[17px] font-semibold text-white">{userName}</Text>
       </View>
 
       <View className="flex-row items-center gap-5">

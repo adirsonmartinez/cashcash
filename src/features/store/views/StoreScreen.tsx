@@ -1,8 +1,8 @@
-import { Typography } from "heroui-native";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useStoreViewModel } from "@/features/store/viewmodels/useStoreViewModel";
+import { Text } from "@/shared/components/Text";
 import { useFocusedStatusBar } from "@/shared/hooks/useFocusedStatusBar";
 import { StoreMenu, type StoreMenuItem } from "./components/StoreMenu";
 import { StoreProfileCard } from "./components/StoreProfileCard";
@@ -32,9 +32,9 @@ export function StoreScreen() {
           style={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 64 }}
         >
           {/* Large Title — 34pt */}
-          <Typography className="text-[34px] font-bold text-neutral-900">
+          <Text className="text-[34px] font-medium text-neutral-900">
             Mi tienda
-          </Typography>
+          </Text>
 
           {/* Perfil de la tienda */}
           <View className="mt-5">
@@ -42,9 +42,10 @@ export function StoreScreen() {
           </View>
 
           {/* Menú de opciones */}
-          <View className="mt-7">
-            <StoreMenu items={MENU_ITEMS} />
-          </View>
+          <Text className="mb-3 mt-7 text-[20px] font-medium text-neutral-900">
+            Opciones
+          </Text>
+          <StoreMenu items={MENU_ITEMS} />
         </View>
       </ScrollView>
     </View>

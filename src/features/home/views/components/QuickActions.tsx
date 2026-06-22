@@ -1,7 +1,8 @@
-import { Surface, Typography } from "heroui-native";
+import { Surface } from "heroui-native";
 import { Pressable, ScrollView, View } from "react-native";
 
 import type { QuickAction } from "@/features/home/models/home";
+import { Text } from "@/shared/components/Text";
 
 interface QuickActionsProps {
   actions: QuickAction[];
@@ -23,18 +24,16 @@ export function QuickActions({ actions, onActionPress }: QuickActionsProps) {
           className="active:opacity-90"
         >
           <Surface className="h-[108px] w-[118px] justify-between rounded-2xl px-3 py-4">
-            <View className="h-9 w-9 items-center justify-center rounded-full border-2 border-neutral-900">
-              <Typography className="text-base font-bold text-neutral-900">
-                $
-              </Typography>
+            <View className="h-9 w-9 items-center justify-center rounded-full border-2 border-accent">
+              <Text className="text-base font-semibold text-accent">$</Text>
             </View>
             {/* Subheadline — 15pt */}
-            <Typography
+            <Text
               truncate
               className="text-[15px] font-semibold text-neutral-900"
             >
               {action.label}
-            </Typography>
+            </Text>
           </Surface>
         </Pressable>
       ))}
