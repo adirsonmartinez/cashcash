@@ -17,8 +17,8 @@ export function MenuRow({ icon, label, onPress }: MenuRowProps) {
       onPress={onPress}
       className="flex-row items-center gap-3 px-4 py-3.5 active:opacity-70"
     >
-      <View className="h-9 w-9 items-center justify-center rounded-full bg-neutral-200">
-        <Ionicons name={icon} size={19} color={colors.foreground} />
+      <View className="h-9 w-9 items-center justify-center">
+        <Ionicons name={icon} size={22} color={colors.foreground} />
       </View>
       {/* Body — 17pt */}
       <Text className="flex-1 text-[17px] text-neutral-900">{label}</Text>

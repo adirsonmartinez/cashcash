@@ -11,8 +11,8 @@ interface ReferralCardProps {
 export function ReferralCard({ programName, reward, onInvite }: ReferralCardProps) {
   return (
     <Surface className="rounded-2xl p-4">
-      {/* Title 3 — 20pt */}
-      <Text className="text-[20px] font-medium leading-snug text-neutral-900">
+      {/* Body — 17pt, normal */}
+      <Text className="text-[17px] font-normal leading-snug text-neutral-900">
         Recomienda {programName} y gana ${reward}
       </Text>
 

@@ -13,7 +13,7 @@ const MOCK_HOME_DATA: HomeData = {
     { id: "pos", label: "Pos" },
     { id: "team", label: "Equipo" },
   ],
-  referral: { programName: "Linktrive", reward: 50 },
+  referral: { programName: "Cashcash", reward: 50 },
   goal: {
     businessName: "Novus",
     message: "Alcanza la meta este mes y desbloquea tasas menores el próximo mes",

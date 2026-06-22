@@ -7,14 +7,9 @@ import { Text } from "@/shared/components/Text";
 interface HomeHeaderProps {
   userName: string;
   onNotificationsPress?: () => void;
-  onMessagesPress?: () => void;
 }
 
-export function HomeHeader({
-  userName,
-  onNotificationsPress,
-  onMessagesPress,
-}: HomeHeaderProps) {
+export function HomeHeader({ userName, onNotificationsPress }: HomeHeaderProps) {
   const initial = userName.trim().charAt(0).toUpperCase();
 
   return (
@@ -31,14 +26,9 @@ export function HomeHeader({
         <Text className="text-[17px] font-semibold text-white">{userName}</Text>
       </View>
 
-      <View className="flex-row items-center gap-5">
-        <Pressable hitSlop={8} onPress={onNotificationsPress}>
-          <Ionicons name="notifications-outline" size={24} color="#ffffff" />
-        </Pressable>
-        <Pressable hitSlop={8} onPress={onMessagesPress}>
-          <Ionicons name="chatbubble-outline" size={24} color="#ffffff" />
-        </Pressable>
-      </View>
+      <Pressable hitSlop={8} onPress={onNotificationsPress}>
+        <Ionicons name="notifications-outline" size={24} color="#ffffff" />
+      </Pressable>
     </View>
   );
 }
