@@ -11,19 +11,19 @@ export default function TabsLayout() {
         />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="punto">
-        <NativeTabs.Trigger.Label>Punto</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          sf={{ default: "creditcard", selected: "creditcard.fill" }}
-          md="point_of_sale"
-        />
-      </NativeTabs.Trigger>
-
       <NativeTabs.Trigger name="ventas">
         <NativeTabs.Trigger.Label>Ventas</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           sf={{ default: "doc.text", selected: "doc.text.fill" }}
           md="receipt_long"
+        />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="tienda">
+        <NativeTabs.Trigger.Label>Mi tienda</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: "storefront", selected: "storefront.fill" }}
+          md="storefront"
         />
       </NativeTabs.Trigger>
 

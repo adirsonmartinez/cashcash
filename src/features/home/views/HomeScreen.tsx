@@ -3,6 +3,7 @@ import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useHomeViewModel } from "@/features/home/viewmodels/useHomeViewModel";
+import { useFocusedStatusBar } from "@/shared/hooks/useFocusedStatusBar";
 import { BusinessGoalCard } from "./components/BusinessGoalCard";
 import { HomeHeader } from "./components/HomeHeader";
 import { QuickActions } from "./components/QuickActions";
@@ -12,6 +13,9 @@ import { SalesSummary } from "./components/SalesSummary";
 export function HomeScreen() {
   const insets = useSafeAreaInsets();
   const vm = useHomeViewModel();
+
+  // Header oscuro → iconos del status bar claros
+  useFocusedStatusBar("light");
 
   return (
     <View className="flex-1 bg-neutral-100">

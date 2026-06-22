@@ -1,7 +1,6 @@
 import "../global.css";
 
 import { Stack } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import { HeroUINativeProvider } from "heroui-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import {
@@ -17,7 +16,6 @@ export default function RootLayout() {
         {/* App con tema claro fijo (diseño claro con header oscuro) */}
         <ScopedTheme theme="light">
           <HeroUINativeProvider>
-            <StatusBar style="light" />
             <Stack screenOptions={{ headerShown: false }} />
           </HeroUINativeProvider>
         </ScopedTheme>
